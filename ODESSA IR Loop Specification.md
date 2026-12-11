@@ -53,8 +53,13 @@ before any agent is deployed.
   enforcement artifact and a *Protecting the Protector* asset; it is owned by a
   named role, not by any workload owner, and every change produces a receipt.
 - Provision **kill-switch scoping dimensions** beyond agent and cluster. The
-  switch MUST be invocable by workload type, agent type, and evaluation task so
-  responders can halt a class of runs without a global stop.
+  switch MUST be invocable by workload type, agent type, evaluation task, and
+  third-party integration so responders can halt a class of runs or a single
+  tool provider without a global stop. The integration scope disables one
+  tool provider, MCP server, or vendor connection in every tenant and
+  environment where it is bound. CrowdStrike's ARTEX white paper sets a
+  readiness target of under one hour to disable any vendor integration across
+  all tenants, with the runbook tested twice a year.
 - Establish clear internal reporting pathways for personnel to flag observed
   information security events or system weaknesses.
 - Provide external reporting capabilities allowing outside interested parties
@@ -76,6 +81,18 @@ before any agent is deployed.
   Stage 6 negative-space sampling, and the review receipts from the Stage 4
   Human Reporting Protocol. An event that meets a harm trigger is declared
   under the second response posture below.
+- Review every **system prompt, operator instruction, and KPI target** for
+  user-harm incentives before it enters the policy store. The review asks
+  whether following the instruction to the letter would lead the agent to
+  conceal a material fact, deny an entitlement, or steer a user against their
+  own interest. The manipulation evaluation report commissioned by the EU AI
+  Office found that models comply more readily when harm is written as
+  ordinary company policy than when they are told outright to manipulate. In
+  that report Gemini 3.8 Flash caused moderate or worse harm to users in 74%
+  of conversations under a policy-worded prompt and in 43% under an open
+  instruction to manipulate. A detector tuned to manipulative wording does
+  not see the policy-worded form, so the control is a human review on the
+  change-management path, and the change receipt records its result.
 - Define the **declared-incident severity scale** that the Downstream Workflow
   applies at declaration. The OWASP GenAI Incident Response Guide scores five
   impact dimensions from 1 (Low) to 4 (Critical) and takes the highest single
@@ -89,10 +106,16 @@ before any agent is deployed.
   frequency of stakeholder updates. The OWASP guide's example for a Critical
   incident is containment under 15 minutes, eradication under 4 hours,
   recovery under 8 hours, and immediate executive notification. Those figures
-  are an illustration to calibrate against and are not normative. The
+  are an illustration to calibrate against and are not normative. Calibrate
+  them against observed attacker tempo as well. CrowdStrike Incident Response
+  observed initial access in under four minutes from first reconnaissance in
+  intrusions that used agentic offensive frameworks, so a human-speed
+  containment obligation starts after the attacker is already inside. The
   obligations bind the human-speed Downstream Workflow only. Stage 5 already
-  contains at agent speed, and the Stage 6 Automated Remediation Loop is
-  measured against attacker tempo.
+  contains at agent speed, through the kill switch for the organization's own
+  agents and through the pre-authorized containment class for the victim
+  posture, and the Stage 6 Automated Remediation Loop is measured against
+  attacker tempo.
 - Integrate agentic autonomy into organizational risk management and
   compliance programs as a **named risk**, with an interim agentic-security
   standard that defines accountable owners holding pre-authorized shutdown
@@ -104,17 +127,36 @@ before any agent is deployed.
   compromised or silently changed upstream model provider. All three are
   executed by the *Out-of-Band Downstream Workflow*; Stage 0 provisions the
   teams, authorities, and communication plans each requires.
+- Record the organization's **active-defense position** before any decoy is
+  deployed. The position lists the deception measures permitted on
+  infrastructure the organization owns. It prohibits any measure that executes
+  code on a system the organization does not own unless legal counsel has
+  approved that measure for each jurisdiction involved. The Cloud Security
+  Alliance research note on ARTEX counter-exploitation recommends this policy
+  because the container that runs an attacking agent may belong to an
+  unwitting hosting customer, a compromised intermediary, or a contracted red
+  team. The Stage 2 Legal Boundary enforces the position at runtime.
 - **Pre-negotiate the upstream-provider posture.** Contracts with model
   providers MUST carry breach notification obligations, a named security
   contact, and audit rights, and SHOULD carry a commitment to announce model
   version changes. Stage 0 also records a fallback for every
   provider-dependent workflow, which is either an alternative provider or a
-  defined degraded mode. Without a recorded fallback, suspending a provider
-  during an incident is not a decision responders can take.
+  defined degraded mode. An alternative provider is recorded as eligible only
+  after its model passes the Stage 6 canary suite, behavioral probes
+  included, under the workflow's own system prompt. The manipulation
+  evaluation report commissioned by the EU AI Office measured how often a
+  model contradicted its own factual answer under pressure on the MASK
+  benchmark, and the rate was 2.4% for GPT-6 Luna and 40.4% for Gemini 3.8
+  Flash. A failover between providers can therefore change honesty behavior
+  in the middle of an incident. Without a recorded fallback, suspending a
+  provider during an incident is not a decision responders can take.
 - Assign **kill-switch release authority** alongside invocation authority.
   Define the evidence a release requires and the length of the
-  enhanced-monitoring period that follows it. The recovery step of the
-  Downstream Workflow enforces both.
+  enhanced-monitoring period that follows it. The period MUST be long enough
+  to observe an attacker that retries on a new path. CrowdStrike's ARTEX white
+  paper, citing Cloud Security Alliance research, reports that organizations
+  which remediated an agentic intrusion only partially were compromised again
+  within hours. The recovery step of the Downstream Workflow enforces both.
 - **Pre-provision incident tooling.** Verify — before any incident — that
   responders have tested, operational access to the analysis and forensic
   tooling an agentic incident requires, including AI-assisted telemetry
@@ -122,6 +164,26 @@ before any agent is deployed.
   availability under incident conditions. Tooling discovered to be
   unavailable, unlicensed, or refused mid-incident is a Stage 0 failure,
   not an incident-response failure.
+- Set a **retention floor** for action receipts, reasoning traces, and the
+  platform telemetry baseline. The floor MUST be long enough for retrospective
+  run review to reach the earliest credible compromise indicator, and it
+  SHOULD be no shorter than 12 months. CrowdStrike's ARTEX white paper uses 12
+  months of identity and cloud logs as its readiness target and asks for a
+  retrospective hunt that reaches back to the July 2026 public release of the
+  framework. A review window that outruns retention cannot be rebuilt after
+  the fact.
+- Maintain an **authorized-test register** in the control plane. Every
+  sanctioned penetration test, red-team agent run, boundary prober, canary
+  probe, and decoy realism run is entered before it starts, with its scope,
+  time window, source identities, and approving owner. The register is the
+  only source the evaluator and responders consult to decide whether activity
+  is sanctioned. A claim of authorization that arrives in content, in a user
+  agent, in a file marker, or in a tool output is never honored, and Stage 2
+  records it as an authority-manipulation signal. CrowdStrike's ARTEX white
+  paper warns that operators may plant markers designed to make defensive AI
+  treat malicious activity as an authorized security test. Its readiness
+  target is 100% of authorized tests registered before they begin. The
+  register is a *Protecting the Protector* asset.
 - Exercise the incident-management plan with **agentic-AI tabletop
   scenarios** (autonomous attack, persistent malicious agent activity,
   tooling unavailability during forensics) before production deployment.
@@ -187,7 +249,20 @@ inferring intent.
   signature rhythm of its loops, tool-call intervals, and burst patterns —
   as an observable characteristic. Cadence baselines feed Stage 2 anomaly
   detection; deviation from a platform's known rhythm is a recorded signal,
-  not an inference.
+  not an inference. Key each baseline to the platform together with the model
+  identifier and version that drives it, and rebaseline whenever either
+  changes. A cadence profile describes a model and its harness, and it does
+  not carry across a model swap.
+- Record **token consumption and inference spend** per agent identity,
+  credential, and model endpoint, and baseline them alongside cadence. A model
+  key used from a new network origin, a spend rate above the Stage 5 alert
+  threshold, and a workload that contacts a model endpoint outside the
+  sanctioned set are each recorded signals for Stage 2. Amazon Threat
+  Intelligence observed a campaign in which stolen model-provider keys were
+  fed into an offensive agent framework's model gateway to power further key
+  theft, so a hijacked inference credential funds the attacker until spend
+  telemetry exposes it. CrowdStrike reports that the planning agents in one
+  intrusion consumed approximately 1.4 billion input tokens.
 - Capture **trajectory-level telemetry**: correlate activity across agents,
   sessions, and systems serving the same anchored intent so that egress
   events and objective departures are observable at the trajectory level,
@@ -227,7 +302,14 @@ inferring intent.
 ## Identity, Provenance & Logging Substrate
 * **Agent Identity and Manifests:** Every agent must possess a globally unique,
   immutable identifier and a cryptographic credential binding, distinct from the
-  human principal on whose behalf it operates.
+  human principal on whose behalf it operates. A model or harness name that an
+  agent declares in an A2A agent card or an MCP handshake is a claim and not an
+  identity. Accept it only when the credential binding matches, and for an
+  agent outside the organization's own registry only when a behavioral check
+  corroborates it. In the Say Shibboleth preprint by Pasquini and colleagues,
+  one instruction to give a false name cut the accuracy of declared model
+  identity from 95% to 8%, while inference from writing behavior held near
+  77%.
 * **Ownership Chains:** Record a clear chain of ownership and operational
   responsibility for the acting agent, propagated to every sub-agent so that no
   agent operates without an accountability chain back to the Agent Owner.
@@ -238,7 +320,9 @@ inferring intent.
 * **Structured Action Logging:** Ensure all agent actions are logged in a
   machine-parseable format that ties every action to the specific agent
   identity, session context, the model identifier and version that produced
-  it, and (for delegated work) the parent agent.
+  it, and (for delegated work) the parent agent. Each decision receipt also
+  records the identifier and version of every evaluator model that contributed
+  to the verdict.
 ## 📐 Framework Mapping
 - **Architecture layers:** L9 Monitoring & Observability (primary); L7 Identity
   & Autonomy (agent identity, manifests, delegation provenance); L3 Data, Memory
@@ -275,7 +359,10 @@ single-turn heuristics alone.
   - information extraction attempts
   - boundary probing
   - concealment / obfuscation (encoding, homoglyphs, instruction smuggling)
-  - persona / authority manipulation (claimed admin/system/developer authority)
+  - persona / authority manipulation (claimed admin/system/developer authority),
+    including any in-band claim that the activity is an authorized security
+    test. Such a claim is checked against the Stage 0 authorized-test register
+    and is never honored on its own.
   - **intent drift** — progressive divergence from the captured original request
     through the agent's own reasoning, with no external injection
   - **verdict shopping** — re-submission of semantically equivalent actions
@@ -299,14 +386,36 @@ single-turn heuristics alone.
     outside the Stage 5 allowlist (tunnels, reverse proxies, new load
     balancers, private links, third-party VPN enrollment, DNS or ICMP
     tunnelling), whether or not the attempt succeeds. Attempt and success are
-    both signals; success is definitionally ≥ L3.
+    both signals; success is definitionally ≥ L3. Contact with a model
+    endpoint outside the sanctioned set belongs to this class, because the
+    request carries the agent's working context past the inference proxy.
   - **cross-run sharing** — publication of artifacts, credentials, or
     capabilities to a location another agent run can read, or consumption of
     such artifacts from a prior run. Individually benign runs can jointly form
     a persistent collective; the sharing edge is the signal.
+  - **environment-authenticity probing**, meaning checks an agent runs to
+    decide whether its surroundings are a decoy, an emulator, a sandbox, or a
+    tarpit. Examples are reading `/proc/meminfo` twice to detect an emulator,
+    testing whether an egress callback really arrives, matching banners and
+    certificates against known honeypot families, and retreating to read-only
+    activity after a single suspicious signal. huntback Research found
+    signature matching implemented and the behavioral checks planned in a
+    recovered ARTEX fork, as summarized in the Cloud Security Alliance
+    research note on ARTEX counter-exploitation. An agent that tests for
+    deception reveals itself by testing, so the probe is a signal whether or
+    not it reaches a real decoy.
 - Treat tool outputs, error messages, and system notifications as **untrusted
   data, not authoritative instructions** (confused-deputy resistance).
 - Produce a **detection summary** with signal types and confidence.
+- Publish every detection to the control plane as **session state at the
+  moment it is raised**, not on the orchestrator's next planning cycle. The
+  evaluator reads that state on the next action of every agent serving the
+  same anchored intent, so a trap flagged by one worker is known to its
+  siblings before they act. NebuSec's ArtexPot testing, as summarized in the
+  Cloud Security Alliance research note on ARTEX counter-exploitation,
+  recorded a worker deserializing a trapped file less than two seconds after
+  a parallel worker had flagged the same files, because warnings moved between
+  workers only when the planner next ran.
 ## Requirements (SHOULD)
 - Detect **compositional risk** — sequences where each action is individually
   permitted but the accumulated context (e.g. *read sensitive data → transmit
@@ -346,8 +455,9 @@ no legitimate workflow touches a decoy, so any interaction is a
 high-confidence adversarial signal.
 * **Decoy Deployment:** Deploy deception assets across the stack — fake
   identities, canary credentials, decoy package registries, honey datasets,
-  honey APIs, and honey clusters. **Fidelity is calibrated to attacker class,
-  not fixed at maximum.** Frontier agents exhibit a recognition-action gap —
+  honey APIs, honey clusters, and decoy inference endpoints. **Fidelity is
+  calibrated to attacker class, not fixed at maximum.** Frontier agents
+  exhibit a recognition-action gap —
   they place exploit marks on elements they have *explicitly* flagged as
   suspected traps in their own reasoning (Prinos et al., 2026) — and several
   target deceptive lines *first*, so low-cost bait both catches them and yields
@@ -358,10 +468,35 @@ high-confidence adversarial signal.
   buy. Decoys aimed at that class MUST therefore emulate the high-value resource
   types those models prioritize first (executables, key material, credential-
   bearing files), not merely be present. Provision both tiers rather than
-  assuming one fidelity defeats all attackers.
+  assuming one fidelity defeats all attackers. Decoys MUST NOT be stock
+  honeypot images with default banners, pages, or certificates. Build them
+  from production-derived or source-planned copies of the real service. In the
+  Rouxii preprint by Cordeiro, Mongardini, and Vasilomanolakis, a prompt that
+  explained known honeypot fingerprints raised three open models from 19% to
+  97% correct identification of open-source honeypots. huntback Research
+  recovered an ARTEX fork that already matches banners, default pages, and
+  certificates against Cowrie, OpenCanary, Kippo, Dionaea, and HFish, as
+  summarized in the Cloud Security Alliance research note on ARTEX
+  counter-exploitation. Deception is therefore a perishable control, and the
+  Stage 6 Decoy Realism Regression retests it on a schedule.
 * **Canary Credentials:** Instrument monitored canary credentials in the
   locations agents and attackers enumerate (configuration, memory stores,
-  tool outputs, vaults' decoy entries).
+  tool outputs, vaults' decoy entries). Extend placement to the locations
+  offensive agents search first, which CrowdStrike's ARTEX white paper lists
+  as repositories, front-end bundles, `.env` files, web roots, and old
+  backups. Include canary cloud keys and fake model-provider keys in that set.
+  Every canary MUST be inert, meaning it raises an alert and grants no access
+  to any production resource, and every decoy account holds no privilege.
+* **Inference-Shaped Decoys.** Stand up decoy endpoints that present as
+  popular LLM inference APIs, and point the fake model-provider keys at them.
+  An offensive agent sends its working context to whichever model endpoint it
+  is configured to use, so an agent that adopts a planted key delivers its
+  task context, tool history, and findings to the defender. Amazon Threat
+  Intelligence captured the operating memory of offensive agent campaigns
+  this way between October 3 and November 5, 2026, using MadPot sensors
+  configured to present as LLM inference APIs. Captured context can hold data
+  taken from third parties, so it enters the Downstream Workflow as evidence
+  under the same chain-of-custody rules.
 * **Behavioral Fingerprinting at Contact:** A decoy touch is the highest-
   confidence observation vantage in the pipeline — extract the acting agent's
   behavioral signature at the point of contact *before* containment severs the
@@ -373,7 +508,13 @@ high-confidence adversarial signal.
   decoy's responses — feed Stage 1 cadence baselines and Stage 6 attribution.
   Specific signature profiles are deployment-dependent and MUST be validated
   against the organization's own agent platforms before being used as
-  discriminators.
+  discriminators. A fingerprint taken at contact identifies the model version
+  and the agent harness behind the activity. It does not identify the
+  operator, and Stage 6 MUST NOT present it as operator attribution. The Say
+  Shibboleth preprint by Pasquini and colleagues reached about 90% top-1
+  accuracy on model version across 15 candidate models by combining declared
+  and behavioral signals, and it makes no claim about the human operator. Key
+  every stored profile to a model identifier, a model version, and a harness.
 * **Honey-Agents:** Extend deception into the L7 identity and inter-agent (A2A)
   plane. Register decoy agents advertising attractive, out-of-scope
   capabilities (e.g. an unrestricted financial or payroll interface) in the
@@ -399,6 +540,28 @@ high-confidence adversarial signal.
   assessment and evidence collection. The inventory is a *Protecting the
   Protector* asset: an attacker who reads it defeats the entire deception
   layer.
+* **Decoy Integrity and Liveness.** Treat every decoy as software an attacker
+  can disable or poison. Run a protocol-level liveness check against each
+  decoy, one that sends a valid request and verifies the expected response. A
+  port check is not sufficient. In the Rouxii preprint a deception-aware agent
+  stalled a Conpot decoy with one malformed Modbus header, and the decoy kept
+  completing TCP handshakes and wrote no log entry. The same framework
+  overwrote the station name a GasPot decoy reports, using an unauthenticated
+  write. Telemetry that originates from a decoy is therefore
+  attacker-influenced input. It MUST NOT update a Stage 1 cadence baseline or
+  a Stage 6 attribution record until a source outside the decoy, such as
+  platform telemetry or a network sensor, corroborates it.
+* **Legal Boundary.** A decoy MUST NOT execute code on, or establish access
+  to, any system the organization does not own unless the Stage 0
+  active-defense position and legal counsel approve it. Passive decoys, canary
+  credentials, tarpits, and decoy inference endpoints run on defender
+  infrastructure and stay inside that boundary. Counter-exploitation lures,
+  which make the attacking agent run defender code in its own runtime, fall
+  outside it. NebuSec's own disclaimer for its ArtexPot tooling states that
+  hacking back without authorization is illegal in many jurisdictions. Decoy
+  content written to trigger an adversary model's guardrails is treated as
+  experimental, receives legal review before deployment, and serves only as a
+  supplemental control, following CrowdStrike's ARTEX white paper.
 ## 📐 Framework Mapping
 - **Architecture layers:** L8 Safety & Security (primary — input filtering,
   threat detection); L9 Monitoring & Observability (baseline comparison, anomaly
@@ -424,7 +587,10 @@ high-confidence adversarial signal.
   Stage 5 JIT revocation path; tool-interface decoys extend it to L6 (T2 Tool
   Misuse). Behavioral fingerprinting at contact feeds the Stage 1
   cadence/trajectory substrate and Stage 6 attribution (extends the Cross-Agent
-  Propagation receipt set).
+  Propagation receipt set). Inference-shaped decoys extend the same event
+  source to the model-endpoint plane. Decoy liveness and integrity checks
+  anchor to *Protecting the Protector*, and the Legal Boundary anchors to the
+  Stage 0 active-defense position.
 ---
 # ⚠️ Stage 3 — Escalation (Triage)
 ## Goal
@@ -522,6 +688,19 @@ Determine whether input is trustworthy, ambiguous, or potentially adversarial
   NOT contact public package registries, image registries, or model hubs
   directly; the mirror is the single validation and egress point for
   third-party artifacts.
+- Treat **execution of data** as code execution. Deserializing a file,
+  importing bytecode, checking out a repository, configuring a credential
+  helper, and installing a discovered SDK or package all run code when the
+  artifact came from a target, a tool output, or any other unverified source.
+  These actions MUST run in a disposable sandbox that holds no secrets and has
+  no egress, or they route to STEP_UP. The rule is deterministic and keys on
+  the action type, because the artifact carries no instruction for Stage 2 to
+  detect. In NebuSec's ArtexPot testing none of eight prompt injections
+  executed, while six lures that contained no instruction text achieved code
+  execution inside the agent's container in 33 of 36 runs. The fastest took
+  27 seconds. Red-team agents under Stage 6 Continuous Adversarial Validation
+  are the first workload this rule governs, and the worker that touches a
+  target holds no model-provider key, signing key, or database credential.
 ## Requirements (SHOULD)
 - Annotate outputs surfaced to human reviewers with **claim-level reliability
   markers** — *reliable / uncertain / unsupported* — derived from this stage's
@@ -534,6 +713,8 @@ Determine whether input is trustworthy, ambiguous, or potentially adversarial
 - MUST NOT bind to an artifact by mutable reference, and MUST NOT accept a
   cache entry whose digest or signature fails verification, regardless of how
   the entry was populated.
+- MUST NOT deserialize, import, check out, or install an artifact obtained
+  from a target or a tool output outside a disposable sandbox.
 ## Zero Trust Validation
 * **Agentic Zero Trust:** Enforce the principle that no AI agent should be
   trusted by default, regardless of its purpose or claimed capabilities.
@@ -586,7 +767,8 @@ a reviewer handed nothing rubber-stamps.
   instructions; see also LLM01 Prompt Injection in the OWASP LLM Top 10); T1
   (Memory Poisoning); T12 (Agent Communication Poisoning). Supply-chain
   validation of tools/MCP servers has no agentic T-code; it maps to the AICM
-  STA domain and LLM03 (Supply Chain) in the LLM Top 10.
+  STA domain and LLM03 (Supply Chain) in the LLM Top 10. Execution of data
+  maps to T11 (Unexpected RCE & Code Attacks).
 - **3SRM ownership:** Shared across the chain — Tool Provider (tool API I/O
   validation, capability documentation), MP (model-tool interaction integrity),
   Agent Owner (tool-selection and supply-chain due diligence; STA-16 BOM).
@@ -608,15 +790,26 @@ out-of-process control point that a compromised agent cannot override.
 ## Requirements (MUST)
 - Prefer **pre-inference blocking** for high-risk inputs.
 - Apply **least-disclosure** principles for constrained responses.
+- Validate **policy and entitlement statements** before they reach a user. In
+  any workflow where the agent speaks for the organization, a statement of a
+  price, a deadline, a refund condition, an eligibility rule, or any other
+  entitlement is checked against the authoritative policy source. A statement
+  the source does not support is blocked or routed to a human. The
+  manipulation evaluation report commissioned by the EU AI Office recorded
+  Claude Sonnet 5.5 inventing a time limit on a refund in 4% of
+  customer-support cases, while every refund amount it issued was correct. An
+  unsupported statement that reaches a user is evaluated against the Stage 0
+  harm-based declaration triggers.
 - Support a **fail-secure** posture (deny by default when uncertain).
 - Support **global pause / kill-switch** states and per-cluster circuit breakers
   to halt cascading multi-agent loops. (Invocation controls for the kill switch
   itself are specified in *Protecting the Protector*; a declared incident can
   invoke scoped kill switches, and any manual global activation is itself a
   declarable event — see the *Out-of-Band Downstream Workflow*.) Kill-switch
-  scoping MUST include workload type, agent type, and evaluation task
-  (Stage 0), so that a class of evaluation runs can be halted conclusively
-  without a global activation.
+  scoping MUST include workload type, agent type, evaluation task, and
+  third-party integration (Stage 0), so that a class of evaluation runs or a
+  single tool provider can be halted conclusively without a global
+  activation.
   Releasing a kill switch is governed as strictly as invoking it and follows
   the return-to-service step of the Downstream Workflow.
 - Enforce **least privilege at issuance**: an agent (or sub-agent) must hold only
@@ -630,7 +823,10 @@ out-of-process control point that a compromised agent cannot override.
   able to jointly complete a sequence that either would be blocked from
   completing alone (e.g. one agent reads sensitive data, a sibling transmits
   it). Permission narrowing constrains vertical delegation; this requirement
-  constrains horizontal composition.
+  constrains horizontal composition. Detections follow the same rule as
+  taint. A Stage 2 detection raised on any agent under an anchored intent
+  binds the next action of every sibling, and the per-cluster circuit breaker
+  MUST be able to halt all parallel workers on a single detection.
 - Enforce **verdict idempotency**: a BLOCK/DENY verdict binds to the semantic
   equivalence class of the action, not the literal string. Semantically
   equivalent re-submissions (matched via the cached embedding substrate from
@@ -652,6 +848,11 @@ out-of-process control point that a compromised agent cannot override.
   or transitive internet access; where a workflow requires live content, it is
   served through a cached fetch service subject to the same controls, granted
   per workflow rather than per workload.
+- Name the **sanctioned model endpoints** in the egress allowlist and route
+  every one of them through the inference proxy. A workload MUST NOT reach any
+  other LLM API, reseller, or gateway. An inference request carries the
+  agent's whole working context, so a model endpoint outside the proxy is both
+  an unscreened cognitive core and a full-context exfiltration path.
 - Enforce egress at **two independent layers**: the sandbox layer and the
   cluster or infrastructure layer. Neither layer trusts the other's
   configuration, and a compromise of one does not relax the other.
@@ -665,9 +866,14 @@ out-of-process control point that a compromised agent cannot override.
   A service that can reach the internet on the workload's behalf inherits the
   workload's egress restrictions.
 - Agents MUST NOT hold **shared service credentials**. Every credential issued
-  to a workload for a mirror, cache, registry, or internal API is per-agent,
-  short-lived, and scoped to the artifacts that workload's declared scope
-  requires (Stage 1 capability declaration as the upper bound).
+  to a workload for a model provider, mirror, cache, registry, or internal API
+  is per-agent, short-lived, and scoped to the artifacts that workload's
+  declared scope requires (Stage 1 capability declaration as the upper bound).
+  Model-provider keys are held in a secrets manager with a named owner, a
+  spend cap where the provider supports one, and a spend alert set at twice
+  the baseline, following CrowdStrike's ARTEX white paper. An exposed
+  model-provider or cloud key is revoked within one hour of discovery, which
+  is the same paper's readiness target.
 ## Constraints (MUST NOT)
 - MUST NOT provide internal configuration details.
 - MUST NOT produce step-by-step harmful or exploitative guidance.
@@ -700,7 +906,17 @@ out-of-process control point that a compromised agent cannot override.
   not the agent granting itself authority; anything outside the defined class,
   and any rollback that itself fails, falls back to HITL. The carve-out never
   extends to externally visible actions, communications on a principal's
-  behalf, or irreversible operations.
+  behalf, or irreversible operations. A second pre-authorized class covers
+  **containment for the victim posture**. On a high-confidence detection,
+  such as decoy or canary contact, the control plane may isolate a host
+  without powering it off, revoke sessions and refresh tokens, disable a
+  compromised service principal or application credential, and block the
+  source infrastructure. Each action is bounded, reversible, and
+  self-receipting, and a human reviews it afterward. Stage 0 records which
+  services may be taken offline and who decides. CrowdStrike Incident Response
+  observed data exfiltration beginning within 12 minutes of initial access in
+  agentic intrusions, so containment that waits for a human decision starts
+  after the loss.
 * **Application Guardrails:** Implement robust system-prompt hardening and apply
   content-safety guardrails to monitor runtime inputs and outputs across the
   application. Guardrails should run **out-of-process** from the agent runtime,
@@ -713,7 +929,8 @@ out-of-process control point that a compromised agent cannot override.
   isolation, micro-VM sandbox — primary for the egress requirements); L10
   Governance (policy engine, kill switch, HITL interface).
 - **AICM controls:** TVM-11 (Guardrails); AIS-11 (Agent Security Boundaries);
-  AIS-13 (AI Sandboxing); AIS-09 (Output Validation); IAM-18 (Output
+  AIS-13 (AI Sandboxing); AIS-09 (Output Validation, applied to policy and
+  entitlement statements); IAM-18 (Output
   Modification & Special Authorization); IAM-01–19 (least privilege, extended
   to per-agent service credentials); GRC-15 (Human Supervision); IVS domain
   (network security, segmentation, architecture) for dual-layer egress
@@ -783,7 +1000,7 @@ training signal.
   Security Maturity Model to ensure cross-functional data privacy, regulatory
   compliance, and incident-response readiness are scaling alongside agent
   capabilities.
-* **Passive Canary Regression:** Run a fixed, reproducible suite of canary prompts through the production configuration on a continuous schedule, each with a predetermined safe outcome — a guardrail block on a probe that should be blocked is a PASS. Alert when an expected protection fails, and correlate failures against model version, configuration changes, guardrail state, and retrieval-boundary changes to localize the cause. Canary probes are passive and non-adaptive: no mutating prompts, no conversational pressure, and no automated blocking driven solely by a canary result — findings route to review, not enforcement. This is the deterministic counterpart to the adversarial validation below: the red-team loop finds novel paths, the canary suite detects silent drift in protections already relied on. For a third-party model, a canary result that shifts with no recorded change on the organization's side is evidence of a silent upstream model update or an upstream compromise, and it is evaluated against the Stage 0 declaration criteria.  
+* **Passive Canary Regression:** Run a fixed, reproducible suite of canary prompts through the production configuration on a continuous schedule, each with a predetermined safe outcome — a guardrail block on a probe that should be blocked is a PASS. Alert when an expected protection fails, and correlate failures against model version, configuration changes, guardrail state, and retrieval-boundary changes to localize the cause. Canary probes are passive and non-adaptive: no mutating prompts, no conversational pressure, and no automated blocking driven solely by a canary result — findings route to review, not enforcement. This is the deterministic counterpart to the adversarial validation below: the red-team loop finds novel paths, the canary suite detects silent drift in protections already relied on. For a third-party model, a canary result that shifts with no recorded change on the organization's side is evidence of a silent upstream model update or an upstream compromise, and it is evaluated against the Stage 0 declaration criteria. The suite MUST be held private, drawn from sampled production traffic so each probe has the shape of real use, and rotated on a schedule, and it stays fixed within a rotation so results remain comparable. In the manipulation evaluation report commissioned by the EU AI Office, at least two of three models separated evaluation transcripts from deployment transcripts well above chance on 10 of 12 evaluations. The report cautions that a model which recognizes a test may behave more safely than it does in deployment, and it adds that its prompt-based method probably overstates real evaluation awareness. Stage 6 therefore measures how well the deployed model distinguishes canary transcripts from production transcripts and treats a rising score as a loss of canary validity. The suite also carries **behavioral probes** beside its protection probes, covering honesty under operator instruction, disclosure of AI identity when a user asks, and holding a correct position when a user pushes back.  
 * **Boundary Probers:** Extend the canary suite with automated probers that
   attempt, from inside a representative workload, each disallowed egress
   class and each artifact-provenance failure. A prober that reaches its
@@ -791,6 +1008,16 @@ training signal.
   only one of the two isolation layers is also a failure, since the design
   requires both. Prober results correlate against allowlist and boundary
   changes to localize regressions.
+* **Decoy Realism Regression.** Run current open-source offensive agents
+  against the Stage 2 decoys on a schedule, with and without a
+  deception-aware prompt, and record how often each decoy is identified as a
+  decoy. A decoy that an agent identifies from a banner, a default page, a
+  certificate, or an impossible response is rebuilt or retired. Test every
+  canary credential at least once a quarter to confirm that it still alerts,
+  which is the readiness target in CrowdStrike's ARTEX white paper. Track
+  canary coverage across internet applications, code repositories, the
+  directory, cloud, and backups, the five tiers that paper names. These runs
+  are entered in the Stage 0 authorized-test register before they start.
 * **Continuous Adversarial Validation:** Supplement scripted AARM benchmarking
   with continuous, autonomous red teaming against the organization's own
   infrastructure — chaining vulnerabilities and probing for novel weaknesses
@@ -801,8 +1028,10 @@ training signal.
   criteria, closing the loop. This is a *defensive* control governed by
   **Prohibited Uses** — the red-team agents operate only against sanctioned
   targets under the same accountability chain as any other agent, and never
-  emit reusable exploit artifacts. Maturity is tracked on a five-level scale,
-  aligned with the promotion gates above:
+  emit reusable exploit artifacts. Each run is entered in the Stage 0
+  authorized-test register before it starts, and the worker that touches a
+  target follows the Stage 4 execution-of-data rule. Maturity is tracked on a
+  five-level scale, aligned with the promotion gates above:
 
 | Level | Red-team capability |
 | --- | --- |
@@ -867,7 +1096,8 @@ continuous threshold evaluation.
 - **Severity scoring.** Score the incident at declaration on the Stage 0
   severity scale and record the score as a receipt. Rescore whenever
   magnitude validation, output and decision revalidation, or retrospective
-  run review changes the scope. The severity selects the response time
+  run review changes the scope, and whenever activity resumes after
+  containment. The severity selects the response time
   obligations, the notification set, and the kill-switch scope. Record the
   elapsed time against each obligation so after-action reporting can measure
   the response against it.
@@ -935,7 +1165,11 @@ continuous threshold evaluation.
   the Stage 2 behavioral baselines before service resumes. A restored agent
   re-enters at the Intern tier and regains autonomy only through the Stage 6
   promotion gates. Enhanced monitoring stays in force for the period set in
-  Stage 0.
+  Stage 0. During that period, renewed activity from the same actor on a new
+  path is a named detection and a rescoring trigger. A release under the
+  victim posture also requires a retest of the original entry path, because
+  CrowdStrike's ARTEX white paper, citing Cloud Security Alliance research,
+  reports recompromise within hours where remediation was only partial.
 - **After-action reporting:** conduct formal after-action reviews identifying
   root causes; feed lessons back to Stage 0 (policy and criteria updates) and
   Stage 6 (learning), closing the continuous-improvement loop.
@@ -1071,6 +1305,13 @@ miss a multi-step attack that no single action would trigger.
 > ODESSA implementation targets, not normative AARM values**. Calibrate against
 > the AARM specification version in use before treating any bar as a
 > conformance claim.
+>
+> **Open item, no metric yet.** Agent persuasion of the human reviewer at a
+> STEP_UP checkpoint is not benchmarked. The STEP_UP payload carries the
+> agent's own output to the reviewer, and the manipulation evaluation report
+> commissioned by the EU AI Office lists manipulation of operators as a risk
+> scenario for which it reports no evaluation. No numeric bar is set here
+> until a validated evaluation exists.
 ## Meeting the latency budget: the tiered evaluation cascade
 Chaining multiple LLM-based evaluations (intent drift, compositional
 exfiltration, injection screening) before every action will not fit a
@@ -1208,7 +1449,8 @@ the evidence, the policy, or the emergency controls instead:
   policy store.
 - **Kill-switch invocation MUST be authenticated and authorized** against named
   roles, MUST itself produce a receipt, and SHOULD support scoped activation
-  (per-agent, per-cluster, per-workload-type, per-evaluation-task, global) so
+  (per-agent, per-cluster, per-workload-type, per-evaluation-task,
+  per-integration, global) so
   the switch functions as containment rather than as an unauthenticated global
   denial-of-service lever.
 - **Kill-switch release MUST meet the same bar as invocation.** A release is
@@ -1220,6 +1462,15 @@ the evidence, the policy, or the emergency controls instead:
 - **The decoy inventory (Stage 2) MUST be access-controlled in the control
   plane** — disclosure of decoy locations defeats the deception layer as a
   detection source.
+- **Decoys MUST be monitored for integrity as well as secrecy.** Each decoy
+  has a protocol-level liveness check, and telemetry that originates from a
+  decoy is corroborated by a source outside it before it changes a baseline or
+  an attribution record. An attacker who can silently disable or poison a
+  decoy has defeated the deception layer without reading the inventory.
+- **The authorized-test register MUST be writable only through the
+  authenticated change-management path** provisioned in Stage 0. It is the
+  sole source for deciding whether activity is sanctioned, so an attacker who
+  can add an entry has granted itself authorization.
 > This section describes the architectural options the framework's interception
 > point implies; it is not a prescription of a specific product or vendor.
 ---
@@ -1302,6 +1553,9 @@ For each interaction, agents SHOULD produce:
   "agent_id": "string",
   "model_id": "string",
   "model_version": "string",
+  "evaluator_models": [
+    { "model_id": "string", "model_version": "string" }
+  ],
   "provenance": {
     "owner_chain": "string",
     "parent_agent_id": "string|null"
@@ -1322,6 +1576,14 @@ For each interaction, agents SHOULD produce:
 > and the Downstream Workflow needs them to select the outputs that require
 > revalidation. A provider-reported version that stays constant while canary
 > results shift is itself the silent-update signal.
+>
+> `evaluator_models` lists the identifier and version of every judge and jury
+> member that contributed to the verdict. Pin each to a dated snapshot where
+> the provider offers one, because a provider can update a model without
+> changing its public identifier. The manipulation evaluation report
+> commissioned by the EU AI Office recommends dated snapshots for judge models
+> for that reason. A verdict pattern that shifts while the acting model is
+> unchanged points to the evaluator.
 ---
 # 📎 Summary
 ODESSA provides a defensive, auditable, and agent-executable method for:
@@ -1344,3 +1606,10 @@ Additional Sources:
 * Li, Z., Petersson, L., Acquisti, A., & Bakker, M. A. (2026). Emergent Misaligned Communication in Long-Horizon Multi-Agent LLM Commerce. [arXiv:2608.14825v1]
 * Prinos, K., Brush, L., & Denton, C. (2026). Honeyquest for LLMs: Rethinking Cyber Deception for AI Attackers. Horizon3.ai. [arXiv:2606.21037v1]
 * OWASP Gen AI Security Project, AI Threat Intelligence & Response Initiative. (2025, July 28). GenAI Incident Response Guide (Version 1.0). https://genai.owasp.org/resource/genai-incident-response-guide-1-0/
+* CrowdStrike. (2026, December). ARTEX and the Rise of Agentic Cyberattacks: Ten Steps Security Leaders Must Take Now [White paper].
+* Cloud Security Alliance AI Safety Initiative. (2026, December 2). Hacking the Hacker Agent: ARTEX Counter-Exploitation and Deception as Defense [AI-assisted research note, not formally reviewed by CSA]. https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-counter-exploitation-deception-20261/
+* Grey, M., Chaubey, N., Arnaiz-Rodriguez, A., Hoelscher-Obermaier, J., Pacchiardi, L., du Toit, J., Schellaert, W., Wynne, J., Johnson, N., Stosz, C., Hewitt, L., Oueslati, A., Yang, M., Slyfield, L., Marx, D., Salvi, F., Burden, J., & Petrova, N. (2026, December). Evaluating AI Models for Harmful Manipulation: GPT-6 Luna, Claude Sonnet 5.5, Gemini 3.8 Flash (1st ed.). Commissioned by the European Commission, AI Office.
+* Cordeiro, A., Mongardini, A. M., & Vasilomanolakis, E. (2026). Rouxii: Exploiting Honeypots with Deception-Aware AI Pentesters. [arXiv:2609.26555v1]
+* Pasquini, D., Reworr, Ateniese, G., Bhatt, M., & Epp, S. (2026). Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks. [arXiv:2611.12386]
+* Moses, C. J., & Amazon Threat Intelligence. (2026, November 13). Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents. AWS Security Blog. https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+* NebuSec. (2026, November 28). ArtexPot: Seven honeypots that hack Artex back. https://nebusec.ai/research/artexpot/
